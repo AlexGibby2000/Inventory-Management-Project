@@ -12,8 +12,13 @@ public class Main {
         products.add(bread);
         products.add(eggs);
 
-        for(Product product : products){
-            System.out.println("Name: "+product.getName()+" Price: $"+product.getPrice());
+        System.out.println("===== INVENTORY =====\n");
+        for (Product product : products){
+            System.out.println("ID: "+product.getId());
+            System.out.println("Name: "+product.getName());
+            System.out.println("Price: $"+product.getPrice());
+            System.out.println("Quantity: "+product.getQuantity());
+            System.out.println("Inventory Value: $"+String.format("%.2f",product.getTotalValue())+"\n");
         }
     }
 }
