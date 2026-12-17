@@ -20,13 +20,34 @@ public class Main {
             System.out.println("Quantity: "+product.getQuantity());
             System.out.println("Inventory Value: $"+String.format("%.2f",product.getTotalValue())+"\n");
         }
-        System.out.println("Total inventory value: $"+totalInvValue(products));
+        System.out.println("Total inventory value: $"+calculateTotalInvValue(products));
+        displaySearchResult(products, 103);
+        displaySearchResult(products, 99);
     }
-            public static double totalInvValue(ArrayList<Product>inv){
+            public static double calculateTotalInvValue(ArrayList<Product>inventory){
                 double total=0.00;
-                for (Product product: inv){
+                for (Product product: inventory){
                     total+=product.getTotalValue();
                 }
                 return total;
+        }
+        public static Product getProductById(ArrayList<Product> inventory, int id){
+            for (Product product: inventory){
+                if (id==product.getId()){
+                    return product;
+                }
+            }
+            return null;
+        }
+        public static void displaySearchResult(ArrayList<Product> inventory,int id){
+            Product searchResult=getProductById(inventory,id);
+            System.out.println("Search for ID "+id+": ");
+            if (searchResult!=null){
+                System.out.println("Result: "+searchResult.getName());
+             }
+            else {
+                 System.out.println("No product with ID "+id+" found in the inventory");
+             }
+
         }
 }
