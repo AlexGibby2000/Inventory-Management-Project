@@ -14,13 +14,9 @@ public class Main {
 
         System.out.println("===== INVENTORY =====\n");
         for (Product product : products){
-            System.out.println("ID: "+product.getId());
-            System.out.println("Name: "+product.getName());
-            System.out.println("Price: $"+product.getPrice());
-            System.out.println("Quantity: "+product.getQuantity());
-            System.out.println("Inventory Value: $"+String.format("%.2f",product.getTotalValue())+"\n");
+            displayProductInfo(product);
         }
-        System.out.println("Total inventory value: $"+calculateTotalInvValue(products));
+        System.out.println("Total inventory value: $"+String.format("%.2f",calculateTotalInvValue(products)));
         displaySearchResult(products, 103);
         displaySearchResult(products, 99);
     }
@@ -41,13 +37,20 @@ public class Main {
         }
         public static void displaySearchResult(ArrayList<Product> inventory,int id){
             Product searchResult=getProductById(inventory,id);
-            System.out.println("Search for ID "+id+": ");
+            System.out.println("\nSearch for ID "+id+": ");
             if (searchResult!=null){
-                System.out.println("Result: "+searchResult.getName());
+                displayProductInfo(searchResult);
              }
             else {
                  System.out.println("No product with ID "+id+" found in the inventory");
              }
 
+        }
+        public static void displayProductInfo(Product product){
+            System.out.println("ID: "+product.getId());
+            System.out.println("Name: "+product.getName());
+            System.out.println("Price: $"+product.getPrice());
+            System.out.println("Quantity: "+product.getQuantity());
+            System.out.println("Inventory Value: $"+String.format("%.2f",product.getTotalValue())+"\n");
         }
 }
