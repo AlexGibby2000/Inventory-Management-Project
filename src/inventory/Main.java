@@ -20,5 +20,13 @@ public class Main {
             System.out.println("Quantity: "+product.getQuantity());
             System.out.println("Inventory Value: $"+String.format("%.2f",product.getTotalValue())+"\n");
         }
+        System.out.println("Total inventory value: $"+totalInvValue(products));
     }
+            public static double totalInvValue(ArrayList<Product>inv){
+                double total=0.00;
+                for (Product product: inv){
+                    total+=product.getTotalValue();
+                }
+                return total;
+        }
 }
